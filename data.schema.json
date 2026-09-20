@@ -1,44 +1,38 @@
 {
-	"$id": "https://github.com/PotcFdk/UpDog/data.schema.json",
-	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "UpDog data.json",
-	"type": "object",
-	"required": [
-		"list"
-	],
-	"properties": {
-		"list": {
-			"type": "array",
-			"description": "The list of entries.",
-			"items": {
-				"$ref": "#/$defs/releaseNoteMetaObject"
-			}
-		}
-	},
-	"definitions": {
-		"saneUrl": {
-			"type": "string",
-			"format": "uri",
-			"pattern": "^https?://"
-		}
-	},
-	"$defs": {
-		"releaseNoteMetaObject": {
-			"type": "object",
-			"required": [
-				"name",
-				"url"
-			],
-			"properties": {
-				"name": {
-					"type": "string",
-					"description": "The name of the entry."
-				},
-				"url": {
-					"$ref": "#/definitions/saneUrl",
-					"description": "The URL where release notes can be found for the entry."
-				}
-			}
-		}
-	}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PotcFdk/UpDog/data.schema.json",
+  "title": "UpDog data.json",
+  "type": "object",
+  "required": [ "list" ],
+  "properties": {
+    "list": {
+      "description": "The list of entries.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/releaseNoteMetaObject"
+      }
+    }
+  },
+  "$defs": {
+    "releaseNoteMetaObject": {
+      "type": "object",
+      "required": [ "name", "url" ],
+      "properties": {
+        "name": {
+          "description": "The name of the entry.",
+          "type": "string"
+        },
+        "url": {
+          "description": "The URL where release notes can be found for the entry.",
+          "$ref": "#/$defs/saneUrl"
+        }
+      },
+	  "additionalProperties": false
+    },
+    "saneUrl": {
+      "type": "string",
+      "pattern": "^https?://",
+      "format": "uri"
+    }
+  }
 }

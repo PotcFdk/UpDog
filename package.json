@@ -4,7 +4,7 @@
   "description": "WebApp for quick access to changelogs / release notes of software.",
   "private": true,
   "scripts": {
-    "test": "ajv test -c ajv-formats -s data.schema.json -d data.json --valid",
+    "test": "ajv test --spec=draft2020 --strict=true -c ajv-formats -s data.schema.json -d data.json --valid",
     "build": "webpack"
   },
   "repository": {
