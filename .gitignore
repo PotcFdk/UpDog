@@ -1,3 +1,4 @@
-/node_modules
+/data.d.json.ts
 /dist
-/package-lock.json
+
+/node_modules

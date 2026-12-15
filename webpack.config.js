@@ -1,15 +1,14 @@
-const fs = require('fs');
-const path = require('path');
-const webpack = require('webpack');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const HtmlWebpackBannerPlugin = require('@potcfdk/html-webpack-banner-plugin');
+import { readFileSync } from 'fs';
+import { resolve as _resolve } from 'path';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlWebpackBannerPlugin from '@potcfdk/html-webpack-banner-plugin';
 
-module.exports = env => ({
+export default env => ({
 	mode: 'production',
 	entry: './src/index.js',
 	output: {
 		filename: 'main.js',
-		path: path.resolve(__dirname, 'dist'),
+		path: _resolve(import.meta.dirname, 'dist'),
 	},
 	module: {
 		rules: [
@@ -38,14 +37,15 @@ module.exports = env => ({
 			}
 		}),
 		new HtmlWebpackBannerPlugin({
-			banner: Array.from(fs.readFileSync('src/index.html').toString().matchAll(/<!\-\-(([^]|[\r\n])*?)\-\->/g)).filter(c => c[1].match(/Copyright/))[0][1]
+			banner: Array.from(readFileSync('src/index.html').toString().matchAll(/<!\-\-(([^]|[\r\n])*?)\-\->/g)).filter(c => c[1].match(/Copyright/))[0][1]
 		})
 	],
 	resolve: {
 		alias: {
 			jquery: "jquery/slim",
 			'jquery-ui': 'jquery-ui/ui/widgets',
-			'jquery-ui-css': 'jquery-ui/../../themes/base'
+			'jquery-ui-css': 'jquery-ui/../../themes/base',
+			jqueryui: false
 		}
 	}
 });
