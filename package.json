@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/PotcFdk/UpDog#readme",
   "devDependencies": {
-    "@potcfdk/html-webpack-banner-plugin": "git+https://github.com/PotcFdk/html-webpack-banner-plugin.git",
+    "@potcfdk/html-webpack-banner-plugin": "git+https://github.com/PotcFdk/html-webpack-banner-plugin.git#v2.0.0",
     "@tsconfig/node26": "^26.0.2",
     "@tsconfig/strictest": "^2.0.9",
     "@types/jquery": "^4.0.1",
