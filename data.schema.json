@@ -31,7 +31,7 @@
     },
     "saneUrl": {
       "type": "string",
-      "pattern": "^https?://",
+      "pattern": "^https?://\\S+$",
       "format": "uri"
     }
   }
